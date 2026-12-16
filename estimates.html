@@ -88,7 +88,7 @@ select{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px s
 <div class="row" style="margin-top:8px"><input id="cn" placeholder="البند"><input id="cp" type="number" inputmode="decimal" placeholder="السعر" style="max-width:100px"><button class="s" id="ca">إضافة</button></div></details>
 </div>
 <details class="card noprint ad"><summary><b>المستخدمين والمتابعة</b></summary>
-<small>كل مستخدم له كود دخول (6 حروف أو أرقام على الأقل). بعد الإضافة أو الحذف اضغط "نشر الأسعار للجميع" عشان يتفعل. الكود بيتشفر ومش بيظهر تاني، فاكتبه لصاحبه وقت الإضافة.</small>
+<small>كل مستخدم له كود دخول (4 حروف أو أرقام على الأقل). بعد الإضافة أو الحذف اضغط "نشر الأسعار للجميع" عشان يتفعل. الكود بيتشفر ومش بيظهر تاني، فاكتبه لصاحبه وقت الإضافة.</small>
 <div class="ed"><input type="text" id="un" placeholder="اسم المستخدم"><input type="text" id="uc" placeholder="الكود" dir="ltr" style="max-width:110px"><button class="s" id="ua">إضافة</button></div>
 <div id="ulist"></div>
 <small>رقم واتساب الإدارة بصيغة دولية (مثال 201001234567). زرار واتساب بيبعت المقايسة له على طول، فتعرف مين عملها وإمتى.</small>
@@ -422,8 +422,8 @@ function gate(){if(API){CU=SC?SC.name:'';$('lock').style.display=SC?'none':'flex
 function usersR(){if(API){usersS();return}
  $('ulist').innerHTML=USERS.map((u,i)=>'<div class="ed"><span style="flex:1">'+esc(u.n)+'</span><button class="s r" data-ux="'+i+'">حذف</button></div>').join('')||'<small>مفيش مستخدمين. التطبيق مفتوح للكل لحد ما تضيف أول مستخدم وتنشر.</small>'}
 const saveUsers=()=>{try{localStorage.setItem('estusers',JSON.stringify(USERS))}catch(e){}usersR()};
-$('ua').onclick=async()=>{const n=$('un').value.trim(),c=$('uc').value.trim();if(API){if(!n||c.length<6)return toast('اكتب الاسم وكود 6 على الأقل');try{await call({act:'uadd',name:n,code:c,role:'user'});$('un').value='';$('uc').value='';usersS();toast('تمت الإضافة')}catch(e){toast(e.message)}return}
- if(!n||c.length<6)return toast('اكتب الاسم وكود 6 حروف أو أرقام على الأقل');USERS.push({n,h:await sha(c)});$('un').value='';$('uc').value='';saveUsers();toast('تمت الإضافة، انشر عشان يتفعل')};
+$('ua').onclick=async()=>{const n=$('un').value.trim(),c=$('uc').value.trim();if(API){if(!n||c.length<4)return toast('اكتب الاسم وكود 4 على الأقل');try{await call({act:'uadd',name:n,code:c,role:'user'});$('un').value='';$('uc').value='';usersS();toast('تمت الإضافة')}catch(e){toast(e.message)}return}
+ if(!n||c.length<4)return toast('اكتب الاسم وكود 4 حروف أو أرقام على الأقل');USERS.push({n,h:await sha(c)});$('un').value='';$('uc').value='';saveUsers();toast('تمت الإضافة، انشر عشان يتفعل')};
 $('awa').oninput=()=>{S.wa=$('awa').value.trim();save()};
 $('ll').onclick=async()=>{if(API){const c=$('lc').value.trim();try{const r=await call({act:'login'},c);SC={c,name:r.name,role:r.role};try{localStorage.setItem('estsc',JSON.stringify(SC))}catch(e){}$('lc').value='';if(r.role==='admin')setAdm(true);gate();docR()}catch(e){toast(e.message)}return}
  const h=await sha($('lc').value.trim());const u=((REMOTE&&REMOTE.users)||[]).find(x=>x.h===h);if(!u)return toast('الكود غير صحيح');try{localStorage.setItem('estuser',JSON.stringify({h}))}catch(e){}$('lc').value='';gate();docR()};
