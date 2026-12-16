@@ -62,7 +62,7 @@ select{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px s
 <body>
 <div class="wrap">
 <h1>مقايسة – هاني حسن للمصاعد</h1>
-<div style="text-align:left;margin:-4px 0 8px"><button class="g" id="qt" style="padding:6px 12px;font-size:13px;display:none;margin-left:6px">📋 مقايساتي</button><button class="g" id="lo" style="padding:6px 12px;font-size:13px;display:none;margin-left:6px"></button><button class="g" id="adm" style="padding:6px 12px;font-size:13px">🔒 دخول الأدمن</button></div>
+<div style="text-align:left;margin:-4px 0 8px"><button class="g" id="qt" style="padding:6px 12px;font-size:13px;display:none;margin-left:6px">📋 مقايساتي</button><span id="who" style="display:none;font-size:13px;font-weight:700;margin-left:8px"></span><button class="g" id="lo" style="padding:6px 12px;font-size:13px;display:none;margin-left:6px">خروج</button></div>
 <div class="card noprint" id="qcard" style="display:none"><h2>مقايساتي</h2><div class="mu" id="qb"></div><input id="qs" type="search" placeholder="ابحث باسم العميل أو الرقم" style="margin-top:6px"><select id="qu" style="display:none;margin-top:6px"></select><div class="chips2" id="qf" style="gap:6px;margin:8px 0"></div><div id="ql"></div><button class="g" id="qrf" style="width:100%;margin-top:6px">تحديث القائمة</button></div>
 <div class="card"><small>الشركة (لوجو الورقة)</small><div class="chips2" style="margin-bottom:8px"><label><input type="radio" name="cmp" data-cmp="eiffel">ايفل</label><label><input type="radio" name="cmp" data-cmp="moh">المهندس</label><label><input type="radio" name="cmp" data-cmp="hh">هاني حسن</label></div>
 <div class="row"><div><small>اسم العميل</small><input id="cust"></div>
@@ -90,7 +90,7 @@ select{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px s
 </div>
 <details class="card noprint ad"><summary><b>المستخدمين والمتابعة</b></summary>
 <small>كل مستخدم له كود دخول (4 حروف أو أرقام على الأقل). بعد الإضافة أو الحذف اضغط "نشر الأسعار للجميع" عشان يتفعل. الكود بيتشفر ومش بيظهر تاني، فاكتبه لصاحبه وقت الإضافة.</small>
-<div class="ed"><input type="text" id="un" placeholder="اسم المستخدم"><input type="text" id="uc" placeholder="الكود" dir="ltr" style="max-width:110px"><label><input type="checkbox" id="uadm">أدمن</label><button class="s" id="ua">إضافة</button></div>
+<div class="ed"><input type="text" id="un" placeholder="اسم المستخدم"><input type="text" id="uc" placeholder="الكود" dir="ltr" style="max-width:110px"><button class="s" id="ua">إضافة</button></div>
 <div id="ulist"></div>
 <small>رقم واتساب الإدارة بصيغة دولية (مثال 201001234567). زرار واتساب بيبعت المقايسة له على طول، فتعرف مين عملها وإمتى.</small>
 <input id="awa" dir="ltr" inputmode="tel">
@@ -111,13 +111,12 @@ select{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px s
 <div class="card" id="docwrap"><h2 class="noprint">معاينة المقايسة</h2><div id="doc"></div></div>
 <div class="btns noprint">
 <button class="w" id="wa">إرسال واتساب</button>
-<button id="sv" style="grid-column:1/3;display:none">حفظ / تأجيل في الشيت</button>
 <button class="g" id="cp2">نسخ النص</button><button class="g" id="pr">حفظ PDF / طباعة</button>
 <button class="r" style="grid-column:1/3" id="clr">مقايسة جديدة</button>
 </div>
 </div>
 <div class="toast" id="toast"></div>
-<div id="lock" style="display:none;position:fixed;inset:0;z-index:50;background:var(--bg);align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:20px;text-align:center"><h1 style="border:0">مقايسة – هاني حسن</h1><small>اكتب كود الدخول الخاص بك</small><input id="lc" type="password" dir="ltr" style="max-width:280px;text-align:center"><button id="ll" style="width:100%;max-width:280px">دخول</button><button class="g" id="la" style="width:100%;max-width:280px">دخول الأدمن</button></div>
+<div id="lock" style="display:none;position:fixed;inset:0;z-index:50;background:var(--bg);align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:20px;text-align:center"><h1 style="border:0">مقايسة – هاني حسن</h1><div style="display:flex;gap:8px;width:100%;max-width:280px"><button id="lma" class="g" style="flex:1">دخول ادمن</button><button id="lmu" style="flex:1">دخول يوزر</button></div><small id="lh"></small><input id="lc" type="password" dir="ltr" style="max-width:280px;text-align:center"><button id="ll" style="width:100%;max-width:280px">دخول</button></div>
 <script>
 const PV='2026-11-26';
 try{if(localStorage.getItem('estiv')!==PV){localStorage.removeItem('estitems');localStorage.setItem('estiv',PV);const d=JSON.parse(localStorage.getItem('est')||'null');if(d){d.pct=0;d.lines=[];localStorage.setItem('est',JSON.stringify(d))}}}catch(e){}
@@ -299,7 +298,7 @@ try{const d=localStorage.getItem('est');if(d)S=Object.assign(S,JSON.parse(d))}ca
 S.co=Object.assign({phone:'',email:'',addr:''},S.co);if(!S.date)S.date=today();
 const save=()=>{try{localStorage.setItem('est',JSON.stringify(S))}catch(e){}};
 const rnd=x=>Math.round(x/5)*5;
-const DEF_PCT=0,DEF_CO={phone:'',email:'',addr:''},PIN_H=1743925552515080;
+const DEF_PCT=0,DEF_CO={phone:'',email:'',addr:''},PIN_H=1743925552515080,ADMIN_PW='7391';
 const h53=(s,seed=7)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
 const effPct=()=>ADM?(+S.pct||0):(REMOTE&&REMOTE.v===PV&&REMOTE.pct!=null?+REMOTE.pct:DEF_PCT);
 const np=b=>rnd(b*(1+effPct()/100));
@@ -383,9 +382,8 @@ $('wr').onchange=()=>{S.war=$('wr').value;save();docR()};
 $('pt').onchange=()=>{S.pt=$('pt').checked?1:0;save();docR()};
 $('npay').onchange=()=>{S.np=+$('npay').value;S.pp=(PDEF[S.np]||[]).slice();save();paysR();docR()};
 function setAdm(v){ADM=v;try{sessionStorage.setItem('adm',v?'1':'0')}catch(e){}
- document.body.classList.toggle('adm',v);$('adm').textContent=v?'🔓 خروج الأدمن':'🔒 دخول الأدمن';
+ document.body.classList.toggle('adm',v);
  loadItems();rebuild();gate();render();results();editor();usersR()}
-$('adm').onclick=()=>{if(ADM)return setAdm(false);const p=prompt('اكتب الرقم السري للأدمن');if(p===null)return;if(h53(p.trim())===PIN_H)setAdm(true);else toast('الرقم غير صحيح')};
 $('exp').onclick=async()=>{const d=JSON.stringify({v:PV,pct:S.pct,co:S.co,items:ITEMS});try{await navigator.clipboard.writeText(d);toast('تم النسخ')}catch(e){prompt('انسخ البيانات دي',d)}};
 (()=>{const h=location.hostname,p=location.pathname.split('/')[1];let g='';try{g=localStorage.getItem('ghrepo')||''}catch(e){}
  if(!g&&h.endsWith('github.io')&&p)g=h.split('.')[0]+'/'+p;
@@ -412,25 +410,33 @@ fetch('prices.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null
  gate();if(!ADM){loadItems();rebuild();render();results();editor()}usersR()}).catch(()=>{});
 const stampTxt=()=>new Date().toLocaleString('ar-EG',{weekday:'long',day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const sha=async s=>{try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hh|'+s));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'h'+h53('hh|'+s)}};
-function gate(){if(API){CU=SC?SC.name:'';$('lock').style.display=SC?'none':'flex';$('lo').style.display=SC?'':'none';$('lo').textContent='خروج: '+CU;$('la').style.display='none';qui();return}
- const us=(REMOTE&&REMOTE.users)||[];let need=us.length>0&&!ADM;
+function gate(){if(API){CU=SC?SC.name:'';$('lock').style.display=SC?'none':'flex';$('lo').style.display=SC?'':'none';who();qui();return}
+ const us=(REMOTE&&REMOTE.users)||[];let need=!ADM;
  if(need){let c=null;try{c=JSON.parse(localStorage.getItem('estuser')||'null')}catch(e){}
   const u=c&&us.find(x=>x.h===c.h);if(u){CU=u.n;need=false}else CU=''}
  else CU=ADM?'الأدمن':'';
  $('lock').style.display=need?'flex':'none';
- $('lo').style.display=(!ADM&&CU)?'':'none';$('lo').textContent='خروج: '+CU}
+ $('lo').style.display=(ADM||CU)?'':'none';who()}
+function who(){const w=$('who');if(ADM){w.style.display='';w.textContent='🔓 دخول ادمن'}else if(CU){w.style.display='';w.textContent='👤 '+CU}else w.style.display='none'}
 function usersR(){if(API){usersS();return}
  $('ulist').innerHTML=USERS.map((u,i)=>'<div class="ed"><span style="flex:1">'+esc(u.n)+'</span><button class="s r" data-ux="'+i+'">حذف</button></div>').join('')||'<small>مفيش مستخدمين. التطبيق مفتوح للكل لحد ما تضيف أول مستخدم وتنشر.</small>'}
 const saveUsers=()=>{try{localStorage.setItem('estusers',JSON.stringify(USERS))}catch(e){}usersR()};
-$('ua').onclick=async()=>{const n=$('un').value.trim(),c=$('uc').value.trim();if(API){if(!n||c.length<4)return toast('اكتب الاسم وكود 4 على الأقل');try{await call({act:'uadd',name:n,code:c,role:$('uadm').checked?'admin':'user'});$('un').value='';$('uc').value='';$('uadm').checked=false;usersS();toast('تمت الإضافة')}catch(e){toast(e.message)}return}
+$('ua').onclick=async()=>{const n=$('un').value.trim(),c=$('uc').value.trim();if(API){if(!n||c.length<4)return toast('اكتب الاسم وكود 4 على الأقل');try{await call({act:'uadd',name:n,code:c,role:'user'});$('un').value='';$('uc').value='';usersS();toast('تمت الإضافة')}catch(e){toast(e.message)}return}
  if(!n||c.length<4)return toast('اكتب الاسم وكود 4 حروف أو أرقام على الأقل');USERS.push({n,h:await sha(c)});$('un').value='';$('uc').value='';saveUsers();toast('تمت الإضافة، انشر عشان يتفعل')};
 $('awa').oninput=()=>{S.wa=$('awa').value.trim();save()};
-$('ll').onclick=async()=>{if(API){const c=$('lc').value.trim();try{const r=await call({act:'login'},c);SC={c,name:r.name,role:r.role};try{localStorage.setItem('estsc',JSON.stringify(SC))}catch(e){}$('lc').value='';if(r.role==='admin')setAdm(true);gate();docR()}catch(e){toast(e.message)}return}
- const h=await sha($('lc').value.trim());const u=((REMOTE&&REMOTE.users)||[]).find(x=>x.h===h);if(!u)return toast('الكود غير صحيح');try{localStorage.setItem('estuser',JSON.stringify({h}))}catch(e){}$('lc').value='';gate();docR()};
+let LM='user';
+function lmode(m){LM=m;$('lma').className=m==='admin'?'':'g';$('lmu').className=m==='user'?'':'g';$('lh').textContent=m==='admin'?'اكتب باسورد الأدمن':'اكتب كود الدخول الخاص بك';$('lc').value=''}
+$('lma').onclick=()=>lmode('admin');$('lmu').onclick=()=>lmode('user');lmode('user');
+$('ll').onclick=async()=>{const c=$('lc').value.trim();
+ if(LM==='admin'){if(c!==ADMIN_PW)return toast('الباسورد غير صحيح');
+  if(API){SC={c,name:'الأدمن',role:'admin'};try{await call({act:'login'},c)}catch(e){toast('دخلت ادمن، بس الشيت مش معترف بالباسورد لسه (لازم يتحدّث السكريبت)')}try{localStorage.setItem('estsc',JSON.stringify(SC))}catch(e){}}
+  $('lc').value='';setAdm(true);gate();docR();return}
+ if(c===ADMIN_PW)return toast('الكود غير صحيح');
+ if(API){try{const r=await call({act:'login'},c);SC={c,name:r.name,role:'user'};try{localStorage.setItem('estsc',JSON.stringify(SC))}catch(e){}$('lc').value='';gate();docR()}catch(e){toast(e.message)}return}
+ const h=await sha(c);const u=((REMOTE&&REMOTE.users)||[]).find(x=>x.h===h);if(!u)return toast('الكود غير صحيح');try{localStorage.setItem('estuser',JSON.stringify({h}))}catch(e){}$('lc').value='';gate();docR()};
 $('lc').onkeydown=e=>{if(e.key==='Enter')$('ll').click()};
-$('la').onclick=()=>$('adm').onclick();
 $('lo').onclick=()=>{if(API){SC=null;QL=[];QLd=false;try{localStorage.removeItem('estsc')}catch(e){}if(ADM)setAdm(false);gate();docR();return}
- try{localStorage.removeItem('estuser')}catch(e){}gate();docR()};
+ try{localStorage.removeItem('estuser')}catch(e){}if(ADM)setAdm(false);gate();docR()};
 const PDEF={1:[],2:[90],3:[50,40],4:[40,30,20],5:[30,25,20,15]};
 function cntGet(){try{return JSON.parse(localStorage.getItem('estcnt')||'{}')}catch(e){return {}}}
 function nextNo(){return (cntGet()[CU||'—']||0)+1}
@@ -448,7 +454,7 @@ let SC=null,QL=[],QLd=false,QF='الكل',QU='',QH=false;try{SC=JSON.parse(local
 const call=async(o,c)=>{const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({c:c||(SC&&SC.c)},o))});const j=await r.json();if(j.err)throw new Error(j.err);return j};
 const cst=()=>{const q=QL.find(x=>x.id===S.id);return q?q.st:''};
 function qban(){$('qb').textContent=S.id?'مقايسة رقم '+S.qn+' | الحالة: '+(cst()||'—'):'مقايسة جديدة (لسه ما اتحفظتش)'}
-function qui(){const on=!!(API&&SC);$('qcard').style.display=on&&!QH?'':'none';$('qt').style.display=on?'':'none';$('sv').style.display=on?'':'none';if(on){$('wa').textContent='إرسال للإدارة (واتساب)';$('pr').textContent='إرسال PDF للعميل / طباعة';$('sv').textContent='حفظ في الشيت';$('awa').style.display='none';$('awa').previousElementSibling.style.display='none';qban();if(!QLd){QLd=true;qlist()}}}
+function qui(){const on=!!(API&&SC);$('qcard').style.display=on&&!QH?'':'none';$('qt').style.display=on?'':'none';if(on){$('wa').textContent='إرسال للإدارة (واتساب)';$('pr').textContent='إرسال PDF للعميل / طباعة';$('awa').style.display='none';$('awa').previousElementSibling.style.display='none';qban();if(!QLd){QLd=true;qlist()}}}
 async function qlist(){if(!API||!SC)return;try{QL=(await call({act:'list'})).list;qr();qban()}catch(e){toast(e.message)}}
 function qr(){const w=norm($('qs').value),T=['الكل','مؤجلة','بانتظار الموافقة','تمت الموافقة','محذوفة'];
  if(ADM){const os=[...new Set(QL.map(q=>q.owner))];$('qu').style.display='';$('qu').innerHTML='<option value="">كل المستخدمين</option>'+os.map(o=>'<option'+(o===QU?' selected':'')+'>'+esc(o)+'</option>').join('')}else{$('qu').style.display='none';QU=''}
@@ -457,10 +463,9 @@ function qr(){const w=norm($('qs').value),T=['الكل','مؤجلة','بانتظ
  $('ql').innerHTML=B.filter(q=>(QF==='الكل'?q.st!=='محذوفة':q.st===QF)&&(!w||norm(q.cust+' '+q.no+' '+q.owner).includes(w))).map(q=>'<div class="ln"><div class="t"><span>#'+q.no+' '+esc(q.cust)+'</span><span>'+fm(q.total)+'</span></div><div class="mu">'+q.st+(ADM?' | '+esc(q.owner):'')+' | '+q.t+'</div><div class="c" style="flex-wrap:wrap">'+
   (q.st==='محذوفة'?'<button class="g" data-qs="'+q.id+'|مؤجلة">استرجاع</button>'+(ADM?'<button class="r" data-qp="'+q.id+'">مسح نهائي</button>':''):'<button data-qo="'+q.id+'">'+(ADM?'مراجعة':'تعديل')+'</button><button class="g" data-qc="'+q.id+'">نسخ</button>'+(q.st!=='مؤجلة'?'<button class="g" data-qs="'+q.id+'|مؤجلة">تأجيل</button>':'')+'<button class="r" data-qs="'+q.id+'|محذوفة">حذف</button>')+'</div></div>').join('')||'<small>مفيش مقايسات</small>'}
 async function qsave(st){if(!S.cust.trim()||!S.lines.length)throw new Error('اكتب العميل وضيف بنود');const t=S.lines.reduce((a,l)=>a+unit(l)*l.q,0);const r=await call({act:'save',id:S.id||null,st,total:t,d:S});S.id=r.id;S.qn=r.no;save();await qlist();docR();return r}
-$('sv').onclick=async()=>{try{await qsave(cst()||'مؤجلة');toast('اتحفظت في الشيت')}catch(e){toast(e.message)}};
 $('qt').onclick=()=>{QH=!QH;qui()};$('qs').oninput=qr;$('qu').onchange=()=>{QU=$('qu').value;qr()};$('qrf').onclick=qlist;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)qlist()});
-async function usersS(){if(!SC||SC.role!=='admin')return;try{$('ulist').innerHTML=(await call({act:'ulist'})).users.map(u=>'<div class="ed"><span style="flex:1">'+esc(u.name)+(u.role==='admin'?' (أدمن)':'')+'</span><button class="s r" data-us="'+esc(u.name)+'">حذف</button></div>').join('')}catch(e){}}
+async function usersS(){if(!SC||!ADM)return;try{$('ulist').innerHTML=(await call({act:'ulist'})).users.map(u=>'<div class="ed"><span style="flex:1">'+esc(u.name)+'</span><button class="s r" data-us="'+esc(u.name)+'">حذف</button></div>').join('')}catch(e){}}
 document.addEventListener('click',async e=>{const d=e.target.dataset;try{
  if(d.qf){QF=d.qf;qr()}
  if(d.qo||d.qc){const id=d.qo||d.qc,r=await call({act:'get',id});S=Object.assign(S,r.data);if(d.qc){S.id=null;S.qn=null;S.date=today()}else{S.id=id;S.qn=r.no}fill();render();setT();qban();QH=true;qui();window.scrollTo(0,0)}
@@ -468,8 +473,9 @@ document.addEventListener('click',async e=>{const d=e.target.dataset;try{
  if(d.qp&&confirm('مسح نهائي؟')){await call({act:'purge',id:d.qp});await qlist()}
  if(d.us&&confirm('حذف المستخدم '+d.us+'؟')){await call({act:'udel',name:d.us});usersS()}
 }catch(x){toast(x.message)}});
+if(SC&&SC.role==='admin'&&SC.c!==ADMIN_PW)SC.role='user';
+if(API)ADM=!!(SC&&SC.c===ADMIN_PW);
 fill();setT();setAdm(ADM);
-if(API&&SC&&SC.role==='admin'&&!ADM)setAdm(true);
 </script>
 </body>
 </html>
