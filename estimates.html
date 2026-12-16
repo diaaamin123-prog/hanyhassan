@@ -93,6 +93,7 @@ select{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px s
 <div id="ulist"></div>
 <small>رقم واتساب الإدارة بصيغة دولية (مثال 201001234567). زرار واتساب بيبعت المقايسة له على طول، فتعرف مين عملها وإمتى.</small>
 <input id="awa" dir="ltr" inputmode="tel">
+<div id="nw" style="display:none;margin-top:8px"><small>إيميلات إشعار المقايسات الجديدة (افصل بينهم بفاصلة). لو فاضي الإشعار بيوصل لإيميل صاحب الشيت.</small><input id="nem" dir="ltr" inputmode="email"><button class="g" id="nsv" style="width:100%;margin-top:6px">حفظ الإيميلات</button></div>
 </details>
 <details class="card noprint ad"><summary><b>تعديل قائمة الأسعار</b> (إضافة / تعديل / حذف)</summary>
 <small>السعر بيتكتب قبل الزيادة. علامة "نهائي" يعني السعر ده يتحسب زي ما هو من غير زيادة.</small>
@@ -456,9 +457,10 @@ function qr(){const w=norm($('qs').value),T=['الكل','مؤجلة','بانتظ
   (q.st==='محذوفة'?(ADM?'<button class="g" data-qs="'+q.id+'|مؤجلة">استرجاع</button><button class="r" data-qp="'+q.id+'">مسح نهائي</button>':''):'<button data-qo="'+q.id+'">'+(ADM?'مراجعة':'تعديل')+'</button><button class="g" data-qc="'+q.id+'">نسخ</button>'+(ADM&&q.st==='بانتظار الموافقة'?'<button class="w" data-qs="'+q.id+'|تمت الموافقة">موافقة</button><button class="r" data-qs="'+q.id+'|مرفوضة">رفض</button>':'')+'<button class="r" data-qs="'+q.id+'|محذوفة">حذف</button>')+'</div></div>').join('')||'<small>مفيش مقايسات</small>'}
 async function qsave(st){if(!S.cust.trim()||!S.lines.length)throw new Error('اكتب العميل وضيف بنود');const t=S.lines.reduce((a,l)=>a+unit(l)*l.q,0);const r=await call({act:'save',id:S.id||null,st,total:t,d:S});S.id=r.id;S.qn=r.no;save();await qlist();docR();return r}
 $('sv').onclick=async()=>{try{await qsave(ADM&&cst()?cst():'مؤجلة');toast('اتحفظت في الشيت')}catch(e){toast(e.message)}};
+$('nsv').onclick=async()=>{try{await call({act:'nset',emails:$('nem').value});toast('اتحفظت')}catch(e){toast(e.message)}};
 $('qs').oninput=qr;$('qrf').onclick=qlist;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)qlist()});
-async function usersS(){if(!SC||SC.role!=='admin')return;try{$('ulist').innerHTML=(await call({act:'ulist'})).users.map(u=>'<div class="ed"><span style="flex:1">'+esc(u.name)+(u.role==='admin'?' (أدمن)':'')+'</span><button class="s r" data-us="'+esc(u.name)+'">حذف</button></div>').join('')}catch(e){}}
+async function usersS(){if(!SC||SC.role!=='admin')return;$('nw').style.display='';call({act:'nget'}).then(r=>$('nem').value=r.emails).catch(()=>{});try{$('ulist').innerHTML=(await call({act:'ulist'})).users.map(u=>'<div class="ed"><span style="flex:1">'+esc(u.name)+(u.role==='admin'?' (أدمن)':'')+'</span><button class="s r" data-us="'+esc(u.name)+'">حذف</button></div>').join('')}catch(e){}}
 document.addEventListener('click',async e=>{const d=e.target.dataset;try{
  if(d.qf){QF=d.qf;qr()}
  if(d.qo||d.qc){const id=d.qo||d.qc,r=await call({act:'get',id});S=Object.assign(S,r.data);if(d.qc){S.id=null;S.qn=null;S.date=today()}else{S.id=id;S.qn=r.no}fill();render();setT();qban();window.scrollTo(0,0)}
