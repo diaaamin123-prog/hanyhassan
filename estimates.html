@@ -62,7 +62,8 @@ select{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px s
 <body>
 <div class="wrap">
 <h1>مقايسة – هاني حسن للمصاعد</h1>
-<div style="text-align:left;margin:-4px 0 8px"><button class="g" id="lo" style="padding:6px 12px;font-size:13px;display:none;margin-left:6px"></button><button class="g" id="adm" style="padding:6px 12px;font-size:13px">🔒 دخول الأدمن</button></div>
+<div style="text-align:left;margin:-4px 0 8px"><button class="g" id="qt" style="padding:6px 12px;font-size:13px;display:none;margin-left:6px">📋 مقايساتي</button><button class="g" id="lo" style="padding:6px 12px;font-size:13px;display:none;margin-left:6px"></button><button class="g" id="adm" style="padding:6px 12px;font-size:13px">🔒 دخول الأدمن</button></div>
+<div class="card noprint" id="qcard" style="display:none"><h2>مقايساتي</h2><div class="mu" id="qb"></div><input id="qs" type="search" placeholder="ابحث باسم العميل أو الرقم" style="margin-top:6px"><select id="qu" style="display:none;margin-top:6px"></select><div class="chips2" id="qf" style="gap:6px;margin:8px 0"></div><div id="ql"></div><button class="g" id="qrf" style="width:100%;margin-top:6px">تحديث القائمة</button></div>
 <div class="card"><small>الشركة (لوجو الورقة)</small><div class="chips2" style="margin-bottom:8px"><label><input type="radio" name="cmp" data-cmp="eiffel">ايفل</label><label><input type="radio" name="cmp" data-cmp="moh">المهندس</label><label><input type="radio" name="cmp" data-cmp="hh">هاني حسن</label></div>
 <div class="row"><div><small>اسم العميل</small><input id="cust"></div>
 <div class="s ad" style="width:110px"><small>نسبة الزيادة %</small><input id="pct" type="number" inputmode="decimal"></div></div>
@@ -89,7 +90,7 @@ select{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px s
 </div>
 <details class="card noprint ad"><summary><b>المستخدمين والمتابعة</b></summary>
 <small>كل مستخدم له كود دخول (4 حروف أو أرقام على الأقل). بعد الإضافة أو الحذف اضغط "نشر الأسعار للجميع" عشان يتفعل. الكود بيتشفر ومش بيظهر تاني، فاكتبه لصاحبه وقت الإضافة.</small>
-<div class="ed"><input type="text" id="un" placeholder="اسم المستخدم"><input type="text" id="uc" placeholder="الكود" dir="ltr" style="max-width:110px"><button class="s" id="ua">إضافة</button></div>
+<div class="ed"><input type="text" id="un" placeholder="اسم المستخدم"><input type="text" id="uc" placeholder="الكود" dir="ltr" style="max-width:110px"><label><input type="checkbox" id="uadm">أدمن</label><button class="s" id="ua">إضافة</button></div>
 <div id="ulist"></div>
 <small>رقم واتساب الإدارة بصيغة دولية (مثال 201001234567). زرار واتساب بيبعت المقايسة له على طول، فتعرف مين عملها وإمتى.</small>
 <input id="awa" dir="ltr" inputmode="tel">
@@ -106,7 +107,6 @@ select{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px s
 <button class="g" id="exp" style="margin-top:8px">نسخ بيانات الأسعار (احتياطي)</button>
 <button class="g" id="rst" style="margin-top:8px">رجوع لقائمة الأسعار الأصلية</button>
 </details>
-<div class="card noprint" id="qcard" style="display:none"><h2>مقايساتي</h2><div class="mu" id="qb"></div><input id="qs" type="search" placeholder="ابحث باسم العميل أو الرقم" style="margin-top:6px"><select id="qu" style="display:none;margin-top:6px"></select><div class="chips2" id="qf" style="gap:6px;margin:8px 0"></div><div id="ql"></div><button class="g" id="qrf" style="width:100%;margin-top:6px">تحديث القائمة</button></div>
 <div class="card"><h2>بنود المقايسة</h2><div id="lines"></div><div class="tot" id="tot"></div></div>
 <div class="card" id="docwrap"><h2 class="noprint">معاينة المقايسة</h2><div id="doc"></div></div>
 <div class="btns noprint">
@@ -422,7 +422,7 @@ function gate(){if(API){CU=SC?SC.name:'';$('lock').style.display=SC?'none':'flex
 function usersR(){if(API){usersS();return}
  $('ulist').innerHTML=USERS.map((u,i)=>'<div class="ed"><span style="flex:1">'+esc(u.n)+'</span><button class="s r" data-ux="'+i+'">حذف</button></div>').join('')||'<small>مفيش مستخدمين. التطبيق مفتوح للكل لحد ما تضيف أول مستخدم وتنشر.</small>'}
 const saveUsers=()=>{try{localStorage.setItem('estusers',JSON.stringify(USERS))}catch(e){}usersR()};
-$('ua').onclick=async()=>{const n=$('un').value.trim(),c=$('uc').value.trim();if(API){if(!n||c.length<4)return toast('اكتب الاسم وكود 4 على الأقل');try{await call({act:'uadd',name:n,code:c,role:'user'});$('un').value='';$('uc').value='';usersS();toast('تمت الإضافة')}catch(e){toast(e.message)}return}
+$('ua').onclick=async()=>{const n=$('un').value.trim(),c=$('uc').value.trim();if(API){if(!n||c.length<4)return toast('اكتب الاسم وكود 4 على الأقل');try{await call({act:'uadd',name:n,code:c,role:$('uadm').checked?'admin':'user'});$('un').value='';$('uc').value='';$('uadm').checked=false;usersS();toast('تمت الإضافة')}catch(e){toast(e.message)}return}
  if(!n||c.length<4)return toast('اكتب الاسم وكود 4 حروف أو أرقام على الأقل');USERS.push({n,h:await sha(c)});$('un').value='';$('uc').value='';saveUsers();toast('تمت الإضافة، انشر عشان يتفعل')};
 $('awa').oninput=()=>{S.wa=$('awa').value.trim();save()};
 $('ll').onclick=async()=>{if(API){const c=$('lc').value.trim();try{const r=await call({act:'login'},c);SC={c,name:r.name,role:r.role};try{localStorage.setItem('estsc',JSON.stringify(SC))}catch(e){}$('lc').value='';if(r.role==='admin')setAdm(true);gate();docR()}catch(e){toast(e.message)}return}
@@ -444,11 +444,11 @@ function paysR(){const L=payList(),n=L.length;let h='';
 $('fn').oninput=()=>{S.fn=$('fn').value;S.fnm=!!S.fn.trim();save();setT()};
 
 const API='https://script.google.com/macros/s/AKfycbxaWPl414tOIw0Snej5ug_j35ALRLW0dAqtNsAhLU-hr37SJkaIyG3fzAu778Cms31ZVg/exec';/* الصق هنا رابط الـ Web App بعد النشر. فاضي = البرنامج شغال زي الأول من غير شيت */
-let SC=null,QL=[],QLd=false,QF='الكل',QU='';try{SC=JSON.parse(localStorage.getItem('estsc')||'null')}catch(e){}
+let SC=null,QL=[],QLd=false,QF='الكل',QU='',QH=false;try{SC=JSON.parse(localStorage.getItem('estsc')||'null')}catch(e){}
 const call=async(o,c)=>{const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({c:c||(SC&&SC.c)},o))});const j=await r.json();if(j.err)throw new Error(j.err);return j};
 const cst=()=>{const q=QL.find(x=>x.id===S.id);return q?q.st:''};
 function qban(){$('qb').textContent=S.id?'مقايسة رقم '+S.qn+' | الحالة: '+(cst()||'—'):'مقايسة جديدة (لسه ما اتحفظتش)'}
-function qui(){const on=!!(API&&SC);$('qcard').style.display=on?'':'none';$('sv').style.display=on?'':'none';if(on){$('wa').textContent='إرسال للإدارة (واتساب)';$('pr').textContent='إرسال PDF للعميل / طباعة';$('sv').textContent='حفظ في الشيت';$('awa').style.display='none';$('awa').previousElementSibling.style.display='none';qban();if(!QLd){QLd=true;qlist()}}}
+function qui(){const on=!!(API&&SC);$('qcard').style.display=on&&!QH?'':'none';$('qt').style.display=on?'':'none';$('sv').style.display=on?'':'none';if(on){$('wa').textContent='إرسال للإدارة (واتساب)';$('pr').textContent='إرسال PDF للعميل / طباعة';$('sv').textContent='حفظ في الشيت';$('awa').style.display='none';$('awa').previousElementSibling.style.display='none';qban();if(!QLd){QLd=true;qlist()}}}
 async function qlist(){if(!API||!SC)return;try{QL=(await call({act:'list'})).list;qr();qban()}catch(e){toast(e.message)}}
 function qr(){const w=norm($('qs').value),T=['الكل','مؤجلة','بانتظار الموافقة','تمت الموافقة','محذوفة'];
  if(ADM){const os=[...new Set(QL.map(q=>q.owner))];$('qu').style.display='';$('qu').innerHTML='<option value="">كل المستخدمين</option>'+os.map(o=>'<option'+(o===QU?' selected':'')+'>'+esc(o)+'</option>').join('')}else{$('qu').style.display='none';QU=''}
@@ -458,12 +458,12 @@ function qr(){const w=norm($('qs').value),T=['الكل','مؤجلة','بانتظ
   (q.st==='محذوفة'?'<button class="g" data-qs="'+q.id+'|مؤجلة">استرجاع</button>'+(ADM?'<button class="r" data-qp="'+q.id+'">مسح نهائي</button>':''):'<button data-qo="'+q.id+'">'+(ADM?'مراجعة':'تعديل')+'</button><button class="g" data-qc="'+q.id+'">نسخ</button>'+(q.st!=='مؤجلة'?'<button class="g" data-qs="'+q.id+'|مؤجلة">تأجيل</button>':'')+'<button class="r" data-qs="'+q.id+'|محذوفة">حذف</button>')+'</div></div>').join('')||'<small>مفيش مقايسات</small>'}
 async function qsave(st){if(!S.cust.trim()||!S.lines.length)throw new Error('اكتب العميل وضيف بنود');const t=S.lines.reduce((a,l)=>a+unit(l)*l.q,0);const r=await call({act:'save',id:S.id||null,st,total:t,d:S});S.id=r.id;S.qn=r.no;save();await qlist();docR();return r}
 $('sv').onclick=async()=>{try{await qsave(cst()||'مؤجلة');toast('اتحفظت في الشيت')}catch(e){toast(e.message)}};
-$('qs').oninput=qr;$('qu').onchange=()=>{QU=$('qu').value;qr()};$('qrf').onclick=qlist;
+$('qt').onclick=()=>{QH=!QH;qui()};$('qs').oninput=qr;$('qu').onchange=()=>{QU=$('qu').value;qr()};$('qrf').onclick=qlist;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)qlist()});
 async function usersS(){if(!SC||SC.role!=='admin')return;try{$('ulist').innerHTML=(await call({act:'ulist'})).users.map(u=>'<div class="ed"><span style="flex:1">'+esc(u.name)+(u.role==='admin'?' (أدمن)':'')+'</span><button class="s r" data-us="'+esc(u.name)+'">حذف</button></div>').join('')}catch(e){}}
 document.addEventListener('click',async e=>{const d=e.target.dataset;try{
  if(d.qf){QF=d.qf;qr()}
- if(d.qo||d.qc){const id=d.qo||d.qc,r=await call({act:'get',id});S=Object.assign(S,r.data);if(d.qc){S.id=null;S.qn=null;S.date=today()}else{S.id=id;S.qn=r.no}fill();render();setT();qban();window.scrollTo(0,0)}
+ if(d.qo||d.qc){const id=d.qo||d.qc,r=await call({act:'get',id});S=Object.assign(S,r.data);if(d.qc){S.id=null;S.qn=null;S.date=today()}else{S.id=id;S.qn=r.no}fill();render();setT();qban();QH=true;qui();window.scrollTo(0,0)}
  if(d.qs){const[id,st]=d.qs.split('|');let note='';if(st==='مرفوضة'){note=prompt('سبب الرفض');if(note===null)return}else if(st==='محذوفة'&&!confirm('حذف المقايسة؟'))return;await call({act:'status',id,st,note});await qlist();toast('تم')}
  if(d.qp&&confirm('مسح نهائي؟')){await call({act:'purge',id:d.qp});await qlist()}
  if(d.us&&confirm('حذف المستخدم '+d.us+'؟')){await call({act:'udel',name:d.us});usersS()}
